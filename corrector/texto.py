@@ -39,6 +39,7 @@ def reduce_text(text, strip_accents=True, silent_h=True, y_to_i=False, v_to_b=Fa
         t = unicodedata.normalize("NFD", t)
         t = "".join(c for c in t if unicodedata.category(c) != "Mn")   # quita tildes y diéresis
         t = unicodedata.normalize("NFC", t).replace("\ue000", "ñ")
+        
     if silent_h:
         t = re.sub(r"(?<!c)h", "", t)                      # h muda; se conserva en "ch"
     if v_to_b:

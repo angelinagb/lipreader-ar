@@ -11,7 +11,7 @@ Instalación:
 Uso:
     python live_lipreader.py --ckpt ../checkpoints/best_cer.pth
     python live_lipreader.py --ckpt ../checkpoints/best_cer.pth --show      # con preview
-    python live_lipreader.py --ckpt ../checkpoints/best_cer.pth --beam      # beam search + LM (tu corrector)
+    python live_lipreader.py --ckpt ../checkpoints/best_cer.pth --beam      # beam search + LM + Temperatura (tu corrector)
 
 Con --show, la tecla 'q' sale. Sin --show corre sin ventanas (Ctrl+C para salir).
 """
@@ -275,7 +275,7 @@ def find_repo(start):
 
 
 def load_beam_decoder(predictor, repo):
-    """Beam search + LM con tu paquete `corrector`, con la misma config del notebook."""
+    """Beam search + LM + Temperatura con tu paquete `corrector`, con la misma config del notebook."""
     repo = Path(repo) if repo else find_repo(Path.cwd()) or find_repo(Path(__file__).parent)
     if repo is None:
         raise SystemExit("No encontré la carpeta `corrector/`. Pasala con --repo")
@@ -310,7 +310,7 @@ def main():
     ap.add_argument("--hang", type=int, default=12, help="frames sin actividad para cerrar la frase")
     ap.add_argument("--min-frames", type=int, default=20, help="frases más cortas se descartan")
     ap.add_argument("--max-frames", type=int, default=150, help="largo máximo de una frase (se corta ahí)")
-    ap.add_argument("--beam", action="store_true", help="beam search + LM (requiere tu paquete corrector)")
+    ap.add_argument("--beam", action="store_true", help="beam search + LM + Temperatura (requiere tu paquete corrector)")
     ap.add_argument("--repo", default=None, help="raíz del repo que contiene corrector/")
     ap.add_argument("--show", action="store_true", help="mostrar preview")
     args = ap.parse_args()
