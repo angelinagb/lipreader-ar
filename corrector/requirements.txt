@@ -3,4 +3,6 @@ pyarrow
 scikit-learn
 num2words
 rapidfuzz
-pytest
+numpy
+scipy
+matplotlib

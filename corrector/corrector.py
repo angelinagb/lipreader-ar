@@ -11,7 +11,7 @@ from functools import lru_cache
 from .texto import reducir
 from rapidfuzz import process
 from rapidfuzz.distance import Levenshtein
-from .distancia import Costos, distancia_aprendida, distancia_fonemas, distancia_ponderada
+from .distancia import Costos, distancia_aprendida, distancia_ponderada
 from .lenguaje import INICIO
 class Corrector:
     def __init__(self, lm, costos=None, max_dist_rel=0.4, n_candidatos=150,
@@ -34,8 +34,8 @@ class Corrector:
                reducido            si True, la entrada viene reducida como la del modelo (sin tildes ni h,
                             y igual a i) y el corrector devuelve la ortografía real
          """
-        if comparar not in ("letras", "fonemas","combinada", "aprendida"):
-            raise ValueError("comparar debe ser 'letras' o 'fonemas' o 'combinada' o 'aprendida'")
+        if comparar not in ("letras", "aprendida"):
+            raise ValueError("comparar debe ser 'letras' o 'aprendida'")
         if comparar == "aprendida" and costos_conf is None:
             raise ValueError("comparar='aprendida' necesita costos_conf")
         self.lm = lm
@@ -64,14 +64,9 @@ class Corrector:
         for c, _, _ in cercanas:
             if self.comparar == "letras":
                 d = distancia_ponderada(palabra, c, self.costos)
-            elif self.comparar == "fonemas":
-                d = distancia_fonemas(palabra, c, self.costos.mismo_visema)
             elif self.comparar == "aprendida":
                 d = distancia_aprendida(palabra, c, self.costos_conf)
-            else:
-                # combinada
-                d = (self.alfa * distancia_ponderada(palabra, c, self.costos)
-                     + (1 - self.alfa) * distancia_fonemas(palabra, c, self.costos.mismo_visema))
+           
             resultado.append((c, d))
         return tuple(resultado)
     def _puntaje(self, distancia, candidata, anterior):

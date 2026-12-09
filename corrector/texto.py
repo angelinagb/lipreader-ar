@@ -66,12 +66,12 @@ def reducir(texto):
 
 
 
-# Visemas: letras que se ven parecidas en la boca
-# Es una aprox a nivel de LETRA (no de fonema): en español la
-# escritura es bastante fonética, casos ambiguos (la "c" puede
-# sonar /k/ o /s/), por eso una letra puede estar en más de un grupo
-# mapa correcto esta en fonemas.py (VISEMA): es el que usa la cabeza de visemas
-#los visemas de fonema es el que esta ahi
+'''Visemas: letras que se ven parecidas en la boca
+Es una aprox a nivel de LETRA (no de fonema):  casos ambiguos (la "c" puede
+sonar /k/ o /s/), por eso una letra puede estar en más de un grupo
+mapa correcto esta en fonemas.py (VISEMA): es el que usa la cabeza de visemas
+los visemas de fonema es el que esta ahi
+'''
 GRUPOS_VISEMA = {
     "bilabial":       set("pbmv"),      # labios cerrados (la v suena como b)
     "labiodental":    set("f"),         # dientes sobre el labio

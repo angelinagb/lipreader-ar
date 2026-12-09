@@ -1,4 +1,8 @@
-#Conversion de palabras en español a fonemas (seseo y yeísmo)
+'''
+Conversion de palabras en español a fonemas (seseo y yeísmo),
+también tiene visemas
+'''
+
 
 # Letras que se convierten siempre igual, sin mirar la siguiente
 SIMPLES = {
@@ -74,24 +78,24 @@ def a_fonemas(palabra, variante="general"):
             continue
         if letra == "r":
             if siguiente == "r":
-                fonemas.append("r")      # perro, carro (fuerte)
-                i += 2                   # rr = un solo sonido
-                continue
+                fonemas.append("r")     # perro, carro (fuerte)
+                i += 2                  # rr = un solo sonido   
+                continue                
             if anterior == INICIO or anterior in "nls":
                 fonemas.append("r")      # rosa, honra, alrededor (fuerte)
-            else:
-                fonemas.append("ɾ")      # pero, cara, amor (suave)
+            else:                       # qué pasa con subRayar? 
+                fonemas.append("ɾ")     # pero, cara, amor (suave)
             i += 1
             continue
         if letra=="x":
-            fonemas.extend(["k", "s"])         # taxi, examen
+            fonemas.extend(["k", "s"])        # taxi, examen
             i += 1
             continue
         if letra == "s" and rio and siguiente not in VOCALES + FIN:
             fonemas.append("h")      # mosca -> mohca, esto -> ehto
             i += 1
             continue
-        if letra in SIMPLES:
+        if letra in SIMPLES:                
             fonemas.append(SIMPLES[letra])
         i += 1
     return fonemas
@@ -140,6 +144,7 @@ VISEMA = {
     "o": "vocal_o",
     "u": "vocal_u",
 }
+
 
 
 def a_visemas(palabra, variante="general"):
