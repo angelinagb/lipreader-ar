@@ -1,0 +1,7 @@
+face landmarker
+BLazeFace short-range 
+Fast face ROI bounds 
+
+----- ARQS---- 
+VALLLR 
+
