@@ -17,7 +17,7 @@ INICIO = "<s>"   # marca de comienzo de frase
 
 class ModeloLenguaje:
     def __init__(self, frases, k=0.1):
-        self.k = k   # suavizado: los pares nunca vistos no tienen probabilidad 0
+        self.k = k   # suavizado add k: los pares nunca vistos no tienen probabilidad 0
         self.uni = Counter()
         self.bi = Counter()
         for frase in frases:

@@ -8,7 +8,7 @@ del mismo visema queda "más cerca" y gana
 """
 from functools import lru_cache
 
-from .fonemas import VISEMA, a_fonemas
+
 from .texto import mismo_visema, solo_tilde
 import math
 from collections import Counter
@@ -62,28 +62,6 @@ def distancia_ponderada(origen, destino, costos):
         prev = cur
     return prev[-1]
 
-@lru_cache(maxsize=None)
-def _fonemas(palabra):
-    #Guarda los fonemas de cada palabra para no recalcularlos 
-    return tuple(a_fonemas(palabra))
-
-
-def distancia_fonemas(origen, destino, mismo_visema=0.4):
-    #Levenshtein sobre fonemas: igual fonema = 0, mismo visema = barato, distinto = 1
-    a, b = _fonemas(origen), _fonemas(destino)
-    prev = [float(j) for j in range(len(b) + 1)]
-    for i, fa in enumerate(a, start=1):
-        cur = [float(i)]
-        for j, fb in enumerate(b, start=1):
-            if fa == fb:
-                sub = 0.0
-            elif VISEMA[fa] == VISEMA[fb]:
-                sub = mismo_visema
-            else:
-                sub = 1.0
-            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + sub))
-        prev = cur
-    return prev[-1]
 
 def costos_aprendidos(conteo, k=0.1, min_casos=20):
     #conteo: Counter {(real, pred): n}. Devuelve {(real, pred): costo}
